@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Beliefs in Turkey</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    /* ===============================
+       PAGE BACKGROUND
+       =============================== */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      /* Background image, change URL as needed */
+      background: url('images/sky.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.95); /* slightly transparent card */
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 15px;
+    }
+
+    /* ===============================
+       MAIN GRID
+       =============================== */
+    .content {
+      display: grid;
+      grid-template-columns: 260px 1fr 360px;
+      gap: 20px;
+    }
+
+    /* ===============================
+       BUTTON PANEL
+       =============================== */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 500px; /* make it scrollable if too many buttons */
+      overflow-y: auto;
+      padding-right: 5px; /* prevent scroll hiding content */
+      position: relative;
+    }
+
+    .section-label {
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .middle-label {
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 15px 0;
+      color: #333;
+    }
+
+    .belief-button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #f4f6fa;
+      font-size: 14px;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .belief-button img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .belief-button:hover {
+      background: #e6ebf5;
+      transform: translateY(-1px);
+    }
+
+    .belief-button.active {
+      background: linear-gradient(135deg, #2c3e50, #4ca1af);
+      color: white;
+    }
+
+    .belief-button.active img {
+      filter: brightness(1.3);
+    }
+
+    /* ===============================
+       MAP
+       =============================== */
+    #map {
+      height: 600px;
+      border-radius: 12px;
+    }
+
+    /* ===============================
+       INFO BOX
+       =============================== */
+    .info-box {
+      background: #f8f9fc;
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+    }
+
+    .info-box img {
+      width: 100%;
+      max-width: 180px;
+      display: block;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .placeholder {
+      color: #777;
+      font-style: italic;
+    }
+
+    /* Optional: scrollbar styling */
+    .buttons::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .buttons::-webkit-scrollbar-thumb {
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Türkiye'deki İnanışlar</h2>
+
+  <div class="content">
+
+    <!-- LEFT: BUTTONS -->
+    <div class="buttons">
+      <!-- Section label -->
+      <div class="section-label">Hayvanlar</div>
+
+      <!-- Buttons for animal beliefs -->
+      <button class="belief-button" onclick="showBelief('belief1', this)">
+        <img src="images/belief1.png" alt="">
+        <span>Baykuş</span>
+      </button>
+     
+      <button class="belief-button" onclick="showBelief('belief4', this)">
+        <img src="images/belief4.png">
+        <span>Kedi</span>
+     </button>
+
+
+
+      <button class="belief-button" onclick="showBelief('belief2', this)">
+        <img src="images/belief2.png" alt="">
+        <span>Köpek</span>
+      </button>
+
+      <!-- Middle label for plants -->
+      <div class="middle-label">Bitkiler</div>
+
+	<button class="belief-button" onclick="showBelief('belief5', this)">
+        <img src="images/belief5.png">
+        <span>Peygamber Kılıcı</span>
+     </button>
+
+      <button class="belief-button" onclick="showBelief('belief3', this)">
+        <img src="images/belief3.png" alt="">
+        <span>İncir</span>
+      </button>
+    </div>
+
+    <!-- CENTER: MAP -->
+    <div id="map"></div>
+
+    <!-- RIGHT: INFO -->
+    <div class="info-box" id="infoBox">
+      <p class="placeholder">
+        İnanış seçip inanıldığı yerler ve hakkında bilgi edinin.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
